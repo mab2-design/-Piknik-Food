@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Snack Piknik</title>
+<meta name="description" content="Snack Piknik — pizza, pâtes, tacos, burgers, chawarma. Tél. 05 24 44 11 69">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Playfair+Display:wght@600;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== Tokens (colors taken from the printed menu) ===== */
+:root{--green:#0e2a1b;--green2:#16402a;--green3:#1f5436;--gold:#f2b84b;--gold2:#ffd98a;--cream:#f6efdc;--ink:#08170f;
+--fd:'Playfair Display',Georgia,serif;--fb:'Poppins',system-ui,sans-serif;--r:22px;--nav:68px}
+[dir=rtl]{--fd:'Cairo',sans-serif;--fb:'Cairo',sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:70px}
+body{background:var(--green);color:var(--cream);font:400 16px/1.6 var(--fb);overflow-x:hidden;padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom))}
+img{max-width:100%;display:block}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1100px,100% - 40px);margin-inline:auto}
+section{padding:72px 0}
+h2{font:800 clamp(28px,7vw,44px)/1.15 var(--fd);color:var(--gold);margin-bottom:10px}
+.sub{opacity:.8;max-width:52ch;margin-bottom:28px}
+/* ===== Splash (landing page of the wireframe) ===== */
+#splash{position:fixed;inset:0;z-index:100;background:var(--ink);display:grid;place-items:center;text-align:center;transition:opacity .6s,visibility .6s}
+#splash.off{opacity:0;visibility:hidden}
+#splash p{font:600 22px var(--fd);color:var(--gold);margin-top:14px}
+.logo{display:grid;place-items:center;width:112px;height:112px;margin:auto;border-radius:50%;background:radial-gradient(circle,#3b2a14,#1b130a);border:3px solid var(--gold);box-shadow:0 0 0 5px var(--green3),0 10px 30px #0008;font:800 26px var(--fd);color:var(--cream)}
+/* ===== Header ===== */
+header{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top);background:linear-gradient(var(--ink),#08170fcc);backdrop-filter:blur(8px)}
+.bar{display:flex;align-items:center;gap:10px;height:60px}
+.brand{font:800 20px var(--fd);color:var(--gold);margin-inline-end:auto;letter-spacing:.5px}
+.ico{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:var(--green2)}
+.burger span{display:block;width:20px;height:2px;background:var(--gold);margin:3px 0;transition:.3s}
+.burger.open span:nth-child(1){transform:translateY(5px) rotate(45deg)}.burger.open span:nth-child(2){opacity:0}.burger.open span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+.lang{display:flex;background:var(--green2);border-radius:14px;padding:3px}
+.lang button{padding:8px 10px;border-radius:11px;font-size:13px;font-weight:600;min-width:40px}
+.lang button.on{background:var(--gold);color:var(--ink)}
+#drawer{position:fixed;inset:0 0 0 auto;width:min(320px,86vw);background:var(--ink);z-index:60;padding:90px 28px;transform:translateX(105%);transition:transform .45s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column;gap:6px;border-inline-start:2px solid var(--gold)}
+[dir=rtl] #drawer{inset:0 auto 0 0;transform:translateX(-105%)}
+#drawer.open{transform:none}
+#drawer a{font:600 24px var(--fd);padding:12px 0;border-bottom:1px solid #ffffff18}
+#veil{position:fixed;inset:0;background:#000a;z-index:55;opacity:0;visibility:hidden;transition:.3s}#veil.on{opacity:1;visibility:visible}
+/* ===== Hero ===== */
+#hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:110px 0 60px;overflow:hidden;background:radial-gradient(120% 80% at 50% 0,var(--green3),var(--green) 60%)}
+#rays{position:absolute;inset:-30%;pointer-events:none;opacity:.55;mix-blend-mode:screen;
+background:repeating-conic-gradient(from 0deg at 50% 0%,#f2b84b00 0 7deg,#f2b84b33 9deg,#f2b84b00 12deg);-webkit-mask:radial-gradient(60% 70% at 50% 0,#000,transparent);mask:radial-gradient(60% 70% at 50% 0,#000,transparent);animation:sway 14s ease-in-out infinite alternate}
+@keyframes sway{to{transform:rotate(9deg) scale(1.08)}}
+.hero-in{position:relative;text-align:center}
+#hero h1{font:800 clamp(44px,14vw,104px)/1 var(--fd);color:var(--cream);margin:18px 0 14px}
+#hero h1 .w{display:inline-block;will-change:filter,opacity,transform}
+.lead{max-width:44ch;margin:0 auto 28px;opacity:.88}
+.cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;font-weight:600;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{border:2px solid var(--gold);color:var(--gold)}.btn.ghost:hover{background:var(--gold);color:var(--ink)}
+/* Star Border (React Bits style): two orbiting glows clipped to a 2px ring */
+.star{position:relative;display:inline-block;border-radius:999px;overflow:hidden;padding:2px}
+.star::before,.star::after{content:"";position:absolute;width:300%;height:50%;border-radius:50%;opacity:.9;background:radial-gradient(circle,var(--gold2),transparent 12%)}
+.star::before{bottom:-12px;inset-inline-end:-250%;animation:orbA 6s linear infinite alternate}
+.star::after{top:-12px;inset-inline-start:-250%;animation:orbB 6s linear infinite alternate}
+@keyframes orbA{to{transform:translateX(-100%);opacity:0}}@keyframes orbB{to{transform:translateX(100%);opacity:0}}
+.star .btn{position:relative;z-index:1;background:var(--gold);color:var(--ink);width:100%}
+.stats{display:flex;justify-content:center;gap:12px;margin-top:44px}
+.stat{flex:1;max-width:150px;padding:14px 6px;border-radius:var(--r);background:#ffffff0d;border:1px solid #ffffff18}
+.stat b{display:block;font:800 30px var(--fd);color:var(--gold)}.stat small{font-size:12px;opacity:.8}
+/* ===== Menu ===== */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 20px 14px;margin:0 -20px 14px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:10px 18px;border-radius:999px;background:var(--green2);font-weight:500;font-size:14px;min-height:44px;transition:.25s}
+.tab.on{background:var(--gold);color:var(--ink)}
+.card{background:linear-gradient(160deg,var(--green2),var(--ink));border:1px solid #f2b84b40;border-radius:var(--r);padding:8px 20px 20px}
+.note{font-size:13px;color:var(--gold2);padding:12px 0 6px}
+.row{display:flex;align-items:baseline;gap:10px;padding:12px 0;border-bottom:1px dashed #f2b84b33}
+.row span{flex:1}.row b{color:var(--gold);font-weight:600;white-space:nowrap}
+.row a{flex:none;width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-weight:800;transition:transform .2s;align-self:center}
+.row a:hover{transform:scale(1.12)}
+/* ===== About / Gallery / Contact ===== */
+.about{display:grid;gap:28px;align-items:center}
+.about .logo{width:170px;height:170px;font-size:38px}
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+.shot{position:relative;overflow:hidden;border-radius:var(--r);border:1px solid #f2b84b40;aspect-ratio:4/3;cursor:zoom-in;background:var(--ink)}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.shot:hover img{transform:scale(1.06)}
+.shot span{position:absolute;inset:auto 0 0;padding:30px 16px 12px;background:linear-gradient(transparent,#000c);font-weight:600}
+#lb{position:fixed;inset:0;z-index:120;background:#000e;display:none;place-items:center;padding:16px}#lb.on{display:grid}#lb img{max-height:92vh;border-radius:12px}
+.ct{display:grid;gap:14px}
+.ct a.item{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:var(--r);background:var(--green2);border:1px solid #f2b84b30;transition:.25s;min-height:64px}
+.ct a.item:hover{border-color:var(--gold);transform:translateY(-2px)}.ct a.item svg{flex:none;width:26px;height:26px;fill:none;stroke:var(--gold);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+footer{text-align:center;padding:30px 20px;font-size:13px;opacity:.7;border-top:1px solid #ffffff14}
+/* ===== Bottom navbar (3 icons from wireframe) ===== */
+#bn{position:fixed;inset:auto 0 0;z-index:45;height:calc(var(--nav) + env(safe-area-inset-bottom));padding:8px 14px env(safe-area-inset-bottom);background:var(--ink);border-top:1px solid #f2b84b50;display:flex;justify-content:space-around;align-items:flex-start}
+#bn a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;min-width:76px;color:var(--gold)}
+#bn a i{width:44px;height:44px;border-radius:50%;background:var(--green2);display:grid;place-items:center}
+#bn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* ===== Floating order button ===== */
+#fab{position:fixed;z-index:46;inset-inline-end:14px;bottom:calc(var(--nav) + 16px + env(safe-area-inset-bottom));display:flex;align-items:center;flex-direction:row-reverse;height:56px;border-radius:999px;background:var(--gold);color:var(--ink);box-shadow:0 8px 24px #0009;overflow:hidden}
+[dir=rtl] #fab{flex-direction:row}
+#fab .ic{width:56px;height:56px;display:grid;place-items:center;position:relative;flex:none}
+#fab .ic svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#fab .ic::after{content:"";position:absolute;top:10px;inset-inline-end:10px;width:11px;height:11px;border-radius:50%;background:#2ee66b;box-shadow:0 0 0 0 #2ee66bcc;animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px #2ee66b00}100%{box-shadow:0 0 0 0 #2ee66b00}}
+#fab em{font:600 13px var(--fb);font-style:normal;white-space:nowrap;max-width:0;opacity:0;transition:max-width .35s,opacity .3s,padding .35s}
+#fab:hover em,#fab.tap em{max-width:140px;opacity:1;padding-inline:18px 4px}
+/* ===== Reveal ===== */
+.rv{opacity:0;transform:translateY(28px)}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}.about{grid-template-columns:auto 1fr}.ct{grid-template-columns:repeat(2,1fr)}.cols{columns:2;column-gap:36px}}
+@media(min-width:900px){#bn{display:none}body{padding-bottom:0}#fab{bottom:24px}.tabs{flex-wrap:wrap;overflow:visible;padding-inline:0;margin-inline:0}}
+@media(max-width:340px){.lang button{padding:8px 6px;min-width:34px}.brand{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<!-- Landing splash -->
+<div id="splash" aria-hidden="true"><div><div class="logo">piknik</div><p>Bienvenue · Welcome · مرحبا</p></div></div>
+
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="#hero">SNACK PIKNIK</a>
+  <div class="lang" role="group" aria-label="Language"><button data-l="ar">AR</button><button data-l="fr">FR</button><button data-l="en">EN</button></div>
+  <button class="ico burger" id="bg" aria-label="Menu" aria-expanded="false"><div><span></span><span></span><span></span></div></button>
+ </div>
+</header>
+<nav id="drawer" aria-label="Main">
+ <a href="#hero" data-t="n_home"></a><a href="#menu" data-t="n_menu"></a><a href="#about" data-t="n_about"></a><a href="#gallery" data-t="n_gal"></a><a href="#contact" data-t="n_contact"></a>
+</nav><div id="veil"></div>
+
+<main>
+<section id="hero"><div id="rays"></div>
+ <div class="wrap hero-in">
+  <div class="logo" style="margin:auto">piknik</div>
+  <h1 id="h1" aria-label="SNACK PIKNIK">SNACK PIKNIK</h1>
+  <p class="lead" data-t="intro"></p>
+  <div class="cta">
+   <span class="star"><a class="btn" href="tel:+212524441169" data-t="order"></a></span>
+   <a class="btn ghost" href="#menu" data-t="seemenu"></a>
+  </div>
+  <div class="stats">
+   <div class="stat"><b data-c="0">0</b><small data-t="s_cat"></small></div>
+   <div class="stat"><b data-c="0">0</b><small data-t="s_items"></small></div>
+   <div class="stat"><b data-c="10">0</b><small data-t="s_from"></small></div>
+  </div>
+ </div>
+</section>
+
+<section id="menu"><div class="wrap rv">
+ <h2 data-t="n_menu"></h2><p class="sub" data-t="menu_sub"></p>
+ <div class="tabs" id="tabs" role="tablist"></div>
+ <div class="card"><p class="note" id="note"></p><div id="list" class="cols"></div></div>
+</div></section>
+
+<section id="about"><div class="wrap about rv">
+ <div class="logo">piknik</div>
+ <div><h2 data-t="n_about"></h2><p data-t="about1"></p></div>
+</div></section>
+
+<section id="gallery"><div class="wrap rv">
+ <h2 data-t="n_gal"></h2><p class="sub" data-t="gal_sub"></p>
+ <div class="grid">
+  <div class="shot" tabindex="0" role="button"><img src="images/menu-1.png" alt="Menu Snack Piknik 1" loading="lazy"><span data-t="gal1"></span></div>
+  <div class="shot" tabindex="0" role="button"><img src="images/menu-2.png" alt="Menu Snack Piknik 2" loading="lazy"><span data-t="gal2"></span></div>
+ </div>
+</div></section>
+
+<section id="contact"><div class="wrap rv">
+ <h2 data-t="n_contact"></h2><p class="sub" data-t="ct_sub"></p>
+ <div class="ct">
+  <a class="item" href="tel:+212524441169"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><div><b dir="ltr">05 24 44 11 69</b><br><small data-t="call"></small></div></a>
+  <a class="item" href="https://www.google.com/maps/search/?api=1&query=Snack+Piknik" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><b data-t="map"></b><br><small data-t="map_s"></small></div></a>
+  <a class="item" href="https://www.google.com/maps/search/?api=1&query=Snack+Piknik" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><div><b data-t="rev"></b><br><small data-t="rev_s"></small></div></a>
+  <a class="item" href="https://www.instagram.com/explore/search/keyword/?q=snack%20piknik" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg><div><b>Instagram</b><br><small>SNACK PIKNIK</small></div></a>
+ </div>
+</div></section>
+</main>
+<footer>© <span id="yr"></span> SNACK PIKNIK · <span data-t="foot"></span></footer>
+
+<!-- Bottom navbar: call / maps / reviews -->
+<div id="bn">
+ <a href="tel:+212524441169"><i><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></i><span data-t="call"></span></a>
+ <a href="https://www.google.com/maps/search/?api=1&query=Snack+Piknik" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><span data-t="map"></span></a>
+ <a href="https://www.google.com/maps/search/?api=1&query=Snack+Piknik" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></i><span data-t="rev"></span></a>
+</div>
+
+<!-- Floating order button -->
+<a id="fab" href="tel:+212524441169" aria-label="Take order"><span class="ic"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg></span><em data-t="take"></em></a>
+<div id="lb"><img alt=""></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const hasG=!!window.gsap;
+if(hasG&&window.ScrollTrigger)gsap.registerPlugin(ScrollTrigger);
+
+/* ---------- Menu data (names & prices exactly as printed) ---------- */
+const M={
+pizza:[["Margherita",35],["Thon",40],["Végétarienne",40],["Viande hachée",40],["Poulet",40],["Dinde fumée",40],["4 Saisons",45],["Fruits de mer",50],["5 Fromages",50],["Moitié Moitié",55],["Royal",60]],
+pates:[["Penne Thon",45],["Penne Végétarienne",45],["Penne Poulet",45],["Penne Viande hachée",45],["Penne Dinde fumée",45],["Penne 5 Fromages",45],["Penne Fruits de mer",50],["Penne Royal",55]],
+tacos:[["Poulet",40],["Végétarien",40],["Viande hachée",40],["Dinde fumée",40],["Nuggets",40],["Cordon bleu",40],["Poulet crispy",45],["Chawarma",45],["Mixte (PL - VH)",45],["Royal",55]],
+pasticcios:[["Poulet",40],["Végétarien",40],["Viande hachée",40],["Dinde fumée",40],["Mixte (PL - VH)",45],["Fruits de mer",50],["Royal",55]],
+burgers:[["Cheeseburger",35],["Chicken Burger",35],["Maxi Burger",45],["Maxi Chicken",45],["American Burger",45]],
+sandwiches:[["Thon",40],["Poulet",40],["Viande hachée",40],["Mixte (PL - VH - Fromage)",45],["Cordon bleu",45],["Poulet crispy",45],["Royal",50]],
+chawarma:[["Chawarma",30],["Döner Kebab (pain sandwich)",35],["Chawarma Super",45],["Chawarma Mite",45],["Plat Chawarma Spécial",65]],
+calzone:[["Végétarien",45],["Thon",45],["Viande hachée",45],["Poulet",45],["Fruits de mer",50],["Mixte",50],["Royal",60]],
+texmex:[["Poulet",45],["Viande hachée",45],["Dinde fumée",45],["Végétarien",45],["Chawarma",50],["Mixte (V.H - PL)",50],["Fruits de mer",50],["Royal",60]],
+baguetto:[["Végétarien",45],["Thon",45],["Poulet",45],["Viande hachée",45],["Dinde fumée",45],["Chawarma",50],["Mixte (V.H - PL)",50],["Fruits de mer",50],["Royal",60]],
+salades:[["Salade Thon",45],["Salade César",45],["Salade Mexicaine",50],["Salade Fruits de mer",55],["Salade Royal",60]],
+desserts:[["Tiramisu (pistache, nutella, caramel, fraise)",25]],
+boissons:[["Carottes",15],["Betterave",15],["Concombre",15],["Exotique",17],["Boissons canettes",10]]
+};
+const KEYS=Object.keys(M);
+const NOTE={
+ fr:{pates:"À base de crème fraîche champignons ou sauce tomate",tacos:"La deuxième sauce au choix : 2 DH",pasticcios:"Avec frites ou pâtes",sandwiches:"Pain maison + fromage",chawarma:"+ fromage : 5 DH",calzone:"Avec frites",texmex:"Quesadillas : fromage mozzarella, poivron jaune et rouge, oignon crispy et viande de votre choix, sauce maison",baguetto:"Fromage mozzarella, poivron jaune et rouge, oignon crispy et viande de votre choix, sauce maison",salades:"Salade, riz, pennes, sauce pesto, sauce maison, fromage râpé"},
+ en:{pates:"Creamy mushroom sauce or tomato sauce",tacos:"Second sauce of your choice: 2 DH",pasticcios:"With fries or pasta",sandwiches:"Homemade bread + cheese",chawarma:"+ cheese: 5 DH",calzone:"With fries",texmex:"Quesadillas: mozzarella, yellow and red pepper, crispy onion and your choice of meat, house sauce",baguetto:"Mozzarella, yellow and red pepper, crispy onion and your choice of meat, house sauce",salades:"Lettuce, rice, penne, pesto sauce, house sauce, grated cheese"},
+ ar:{pates:"بصلصة الكريمة والفطر أو صلصة الطماطم",tacos:"الصلصة الثانية حسب الاختيار: 2 درهم",pasticcios:"مع البطاطس المقلية أو المعكرونة",sandwiches:"خبز منزلي + جبن",chawarma:"+ جبن: 5 دراهم",calzone:"مع البطاطس المقلية",texmex:"كيساديا: جبن موزاريلا، فلفل أصفر وأحمر، بصل مقرمش ولحم حسب اختيارك، صلصة المنزل",baguetto:"جبن موزاريلا، فلفل أصفر وأحمر، بصل مقرمش ولحم حسب اختيارك، صلصة المنزل",salades:"خس، أرز، معكرونة، صلصة بيستو، صلصة المنزل، جبن مبشور"}};
+
+/* ---------- Translations (all UI text) ---------- */
+const T={
+fr:{cats:{pizza:"Pizza",pates:"Pâtes",tacos:"Tacos",pasticcios:"Pasticcios",burgers:"Burgers",sandwiches:"Sandwiches",chawarma:"Chawarma",calzone:"Calzone",texmex:"Tex-Mex",baguetto:"Baguetto",salades:"Salades",desserts:"Desserts",boissons:"Boissons"},
+n_home:"Accueil",n_menu:"Menu",n_about:"À propos",n_gal:"Galerie",n_contact:"Contact",
+intro:"Pizza, pâtes, tacos, burgers et chawarma, préparés avec soin. Commandez par téléphone en un instant.",order:"Commander",seemenu:"Voir le menu",
+s_cat:"catégories",s_items:"plats au menu",s_from:"DH, dès",menu_sub:"Choisissez une catégorie. Prix en dirhams (DH).",
+about1:"Snack Piknik, c'est un menu complet : pizzas, pâtes, tacos, burgers, sandwiches, chawarma, salades, desserts et boissons. Une carte simple, des prix clairs, et de quoi satisfaire toute la table.",
+gal_sub:"Touchez une image pour l'agrandir.",gal1:"Menu : pizza, pâtes, burgers, sandwiches, tacos, chawarma",gal2:"Menu : desserts, salades, calzone, boissons, tex-mex, baguetto",
+ct_sub:"Appelez-nous pour commander.",call:"Appeler",map:"Itinéraire",map_s:"Ouvrir dans Google Maps",rev:"Avis",rev_s:"Voir les avis sur Google Maps",take:"COMMANDER",foot:"Tous droits réservés",add:"Commander par téléphone"},
+en:{cats:{pizza:"Pizza",pates:"Pasta",tacos:"Tacos",pasticcios:"Pasticcios",burgers:"Burgers",sandwiches:"Sandwiches",chawarma:"Shawarma",calzone:"Calzone",texmex:"Tex-Mex",baguetto:"Baguetto",salades:"Salads",desserts:"Desserts",boissons:"Drinks"},
+n_home:"Home",n_menu:"Menu",n_about:"About",n_gal:"Gallery",n_contact:"Contact",
+intro:"Pizza, pasta, tacos, burgers and shawarma, made with care. Order by phone in a moment.",order:"Order now",seemenu:"See our menu",
+s_cat:"categories",s_items:"dishes on the menu",s_from:"DH, from",menu_sub:"Pick a category. Prices in dirhams (DH).",
+about1:"Snack Piknik offers a full menu: pizzas, pasta, tacos, burgers, sandwiches, shawarma, salads, desserts and drinks. A simple menu, clear prices, and enough to satisfy the whole table.",
+gal_sub:"Tap an image to enlarge it.",gal1:"Menu: pizza, pasta, burgers, sandwiches, tacos, shawarma",gal2:"Menu: desserts, salads, calzone, drinks, tex-mex, baguetto",
+ct_sub:"Call us to place your order.",call:"Call",map:"Directions",map_s:"Open in Google Maps",rev:"Reviews",rev_s:"See reviews on Google Maps",take:"TAKE ORDER",foot:"All rights reserved",add:"Order by phone"},
+ar:{cats:{pizza:"بيتزا",pates:"معكرونة",tacos:"تاكوس",pasticcios:"باستيتشيو",burgers:"برغر",sandwiches:"ساندويتش",chawarma:"شاورما",calzone:"كالزوني",texmex:"تكس-مكس",baguetto:"باغيتو",salades:"سلطات",desserts:"حلويات",boissons:"مشروبات"},
+n_home:"الرئيسية",n_menu:"القائمة",n_about:"من نحن",n_gal:"المعرض",n_contact:"اتصل بنا",
+intro:"بيتزا، معكرونة، تاكوس، برغر وشاورما، محضّرة بعناية. اطلب بالهاتف في لحظات.",order:"اطلب الآن",seemenu:"شاهد القائمة",
+s_cat:"فئة",s_items:"طبق في القائمة",s_from:"درهم، ابتداءً من",menu_sub:"اختر فئة. الأسعار بالدرهم (DH).",
+about1:"سناك بيكنيك يقدّم قائمة متكاملة: بيتزا، معكرونة، تاكوس، برغر، ساندويتش، شاورما، سلطات، حلويات ومشروبات. قائمة بسيطة وأسعار واضحة تكفي الجميع.",
+gal_sub:"المس الصورة لتكبيرها.",gal1:"القائمة: بيتزا، معكرونة، برغر، ساندويتش، تاكوس، شاورما",gal2:"القائمة: حلويات، سلطات، كالزوني، مشروبات، تكس-مكس، باغيتو",
+ct_sub:"اتصل بنا لتقديم طلبك.",call:"اتصل",map:"الاتجاهات",map_s:"افتح في خرائط جوجل",rev:"التقييمات",rev_s:"شاهد التقييمات على خرائط جوجل",take:"اطلب الآن",foot:"جميع الحقوق محفوظة",add:"اطلب بالهاتف"}};
+
+let lang=localStorage.getItem('sp_lang')||'fr',cat='pizza';
+if(!T[lang])lang='fr';
+const PH='tel:+212524441169';
+
+/* ---------- Render menu ---------- */
+function renderMenu(){
+ const t=T[lang];
+ $('#tabs').innerHTML=KEYS.map(k=>`<button class="tab${k===cat?' on':''}" role="tab" aria-selected="${k===cat}" data-k="${k}">${t.cats[k]}</button>`).join('');
+ $('#note').textContent=(NOTE[lang]||{})[cat]||'';$('#note').hidden=!NOTE[lang][cat];
+ $('#list').innerHTML=M[cat].map(([n,p])=>`<div class="row"><span>${n}</span><b dir="ltr">${p} DH</b><a href="${PH}" aria-label="${t.add}: ${n}">+</a></div>`).join('');
+}
+/* ---------- Language switch (no reload, saved in localStorage) ---------- */
+function setLang(l){
+ lang=l;localStorage.setItem('sp_lang',l);
+ document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';
+ $$('[data-t]').forEach(e=>{e.textContent=T[l][e.dataset.t]});
+ $$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+ renderMenu();
+ if(window.ScrollTrigger)setTimeout(()=>ScrollTrigger.refresh(),60);
+}
+$$('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+$('#tabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;cat=b.dataset.k;renderMenu();
+ if(hasG&&!reduce)gsap.from('#list .row',{opacity:0,y:14,stagger:.03,duration:.35,clearProps:'all'})};
+
+/* ---------- Drawer ---------- */
+const bg=$('#bg'),dr=$('#drawer'),vl=$('#veil');
+function tog(o){bg.classList.toggle('open',o);dr.classList.toggle('open',o);vl.classList.toggle('on',o);bg.setAttribute('aria-expanded',o)}
+bg.onclick=()=>tog(!dr.classList.contains('open'));vl.onclick=()=>tog(false);
+$$('#drawer a').forEach(a=>a.onclick=()=>tog(false));
+
+/* ---------- Floating button: tap shows label first, second tap calls ---------- */
+const fab=$('#fab');
+fab.addEventListener('click',e=>{if(matchMedia('(hover:none)').matches&&!fab.classList.contains('tap')){e.preventDefault();fab.classList.add('tap');setTimeout(()=>fab.classList.remove('tap'),3500)}});
+
+/* ---------- Lightbox ---------- */
+const lb=$('#lb');
+$$('.shot').forEach(s=>{const o=()=>{$('img',lb).src=$('img',s).src;lb.classList.add('on')};s.onclick=o;s.onkeydown=e=>{if(e.key==='Enter')o()}});
+lb.onclick=()=>lb.classList.remove('on');document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+
+/* ---------- Counters use the real menu data ---------- */
+const counts=$$('[data-c]');
+counts[0].dataset.c=KEYS.length;counts[1].dataset.c=KEYS.reduce((n,k)=>n+M[k].length,0);
+$('#yr').textContent=new Date().getFullYear();
+
+setLang(lang);
+
+/* ---------- Blur Text (React Bits style, words) ---------- */
+const h1=$('#h1');h1.innerHTML=h1.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
+
+/* ---------- Animations ---------- */
+function intro(){
+ const sp=$('#splash');
+ const go=()=>{sp.classList.add('off');
+  if(!hasG||reduce){counts.forEach(c=>c.textContent=c.dataset.c);return}
+  gsap.fromTo('#h1 .w',{filter:'blur(14px)',opacity:0,y:-24},{filter:'blur(0px)',opacity:1,y:0,duration:.9,stagger:.18,ease:'power3.out'});
+  gsap.from('.hero-in .logo,.lead,.cta,.stats',{opacity:0,y:20,duration:.7,stagger:.12,delay:.5,ease:'power2.out',clearProps:'all'});
+  counts.forEach(c=>{const o={v:0};gsap.to(o,{v:+c.dataset.c,duration:1.6,delay:.9,ease:'power2.out',onUpdate:()=>c.textContent=Math.round(o.v)})});
+ };
+ setTimeout(go,reduce?0:1100);
+}
+if(hasG&&!reduce){
+ /* Lenis synced with GSAP ticker + ScrollTrigger */
+ if(window.Lenis){
+  const lenis=new Lenis({duration:1.1,smoothWheel:true});
+  lenis.on('scroll',ScrollTrigger.update);
+  gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length>1&&$(id)){e.preventDefault();lenis.scrollTo(id,{offset:-60})}}));
+ }
+ /* Smooth section reveals */
+ $$('.rv').forEach(el=>gsap.to(el,{opacity:1,y:0,duration:.9,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 85%',once:true}}));
+ /* Gentle parallax on the light rays */
+ gsap.to('#rays',{yPercent:12,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom top',scrub:true}});
+ /* Image reveal in gallery */
+ $$('.shot').forEach(s=>gsap.from(s,{clipPath:'inset(0 0 100% 0)',duration:1,ease:'power3.out',scrollTrigger:{trigger:s,start:'top 88%',once:true}}));
+}else{$$('.rv').forEach(e=>{e.style.opacity=1;e.style.transform='none'})}
+intro();
+})();
+</script>
+</body>
+</html>
