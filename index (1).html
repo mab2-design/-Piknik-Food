@@ -184,6 +184,10 @@ footer{text-align:center;padding:30px 20px;font-size:13px;opacity:.7;border-top:
  <div class="grid">
   <div class="shot" tabindex="0" role="button"><img src="images/menu-1.png" alt="Menu Snack Piknik 1" loading="lazy"><span data-t="gal1"></span></div>
   <div class="shot" tabindex="0" role="button"><img src="images/menu-2.png" alt="Menu Snack Piknik 2" loading="lazy"><span data-t="gal2"></span></div>
+  <div class="shot" tabindex="0" role="button"><img src="img/pazza corona .jpeg" alt="Pizza Corona" loading="lazy" onerror="this.closest('.shot').remove()"><span>Pizza Corona</span></div>
+  <div class="shot" tabindex="0" role="button"><img src="img/pazza turk .jpeg" alt="Pizza Turk" loading="lazy" onerror="this.closest('.shot').remove()"><span>Pizza Turk</span></div>
+  <div class="shot" tabindex="0" role="button"><img src="img/galerry chawrma.jpeg" alt="Chawarma" loading="lazy" onerror="this.closest('.shot').remove()"><span>Chawarma</span></div>
+  <div class="shot" tabindex="0" role="button"><img src="img/gallery.jpeg" alt="Snack Piknik" loading="lazy" onerror="this.closest('.shot').remove()"><span>Snack Piknik</span></div>
  </div>
 </div></section>
 
@@ -316,9 +320,17 @@ $('#yr').textContent=new Date().getFullYear();
 const REVIEW_URL='https://www.google.com/maps/search/?api=1&query=Snack+Piknik'; /* CONFIG: replace with the real Google review link */
 $$('[data-t="rev"]').forEach(e=>{const a=e.closest('a');if(a)a.href=REVIEW_URL});$('#rvbtn').href=REVIEW_URL;
 const SM=reduce?'auto':'smooth';
-const ICON={pizza:'🍕',pates:'🍝',tacos:'🌮',pasticcios:'🥘',burgers:'🍔',sandwiches:'🥪',chawarma:'🌯',calzone:'🥟',texmex:'🌶️',baguetto:'🥖',salades:'🥗',desserts:'🍰',boissons:'🥤'};
+const ICON={pizza:'🍕',pates:'🍝',tacos:'🌮',pasticcios:'🥘',burgers:'🍔',sandwiches:'🥪',chawarma:'🌯',calzone:'🥟',texmex:'🥙',baguetto:'🥖',salades:'🥗',desserts:'🍰',boissons:'🥤'};
 /* Product photos: add real photos here, e.g. {"pizza:0":["images/products/margherita-1.jpg"]} (key = category:index) */
 const PHOTOS={};
+const ph=(c,fn,files)=>M[c].forEach(([n],i)=>{if(!fn||fn(n))(PHOTOS[c+':'+i]=PHOTOS[c+':'+i]||[]).push(...files.map(f=>'img/'+f))});
+/* Specific photos first, then category photos. Edit file names here if you rename them. */
+ph('pizza',n=>n==='Végétarienne',['pizz veg.jpeg']);ph('pizza',null,['pizz.jpeg','pizza extra.jpeg']);
+ph('burgers',n=>n==='Chicken Burger',['checken berger.jpeg']);ph('burgers',n=>n==='Maxi Chicken',['maxi cheken berger.jpeg']);
+ph('sandwiches',n=>n==='Cordon bleu',['plate cordonne bleu.jpeg']);
+ph('tacos',null,['tacose.jpeg']);ph('baguetto',null,['baguetto.jpeg']);ph('calzone',null,['pizz calzon.jpeg']);
+ph('salades',n=>n==='Salade César',['salade cesar.jpeg']);ph('salades',null,['salad.jpeg']);
+ph('chawarma',n=>n==='Plat Chawarma Spécial',['plate.jpeg']);
 /* Slider crops taken from the menu photos: [image, x, y, width] (4:3 region) */
 const IMG={1:[1080,804],2:[1080,822]};
 const CROP={pizza:[1,150,8,160],pates:[1,395,75,280],tacos:[1,920,10,160],pasticcios:[1,920,312,160],burgers:[1,110,350,240],sandwiches:[1,420,400,280],chawarma:[1,920,525,160],calzone:[2,555,255,160],texmex:[2,920,20,160],baguetto:[2,870,370,200],salades:[2,185,255,160],desserts:[2,20,145,160],boissons:[2,490,540,200]};
@@ -370,8 +382,8 @@ $('#list').onclick=e=>{const r=e.target.closest('.row');if(r)openP(cat,+r.datase
 function crop(n,x0,y0,w){const[W,H]=IMG[n],h=w*.75;x0=Math.max(0,Math.min(W-w,x0));y0=Math.max(0,Math.min(H-h,y0));
  return `<div><i style="background-image:url(images/menu-${n}.png);background-size:${W/w*100}% auto;background-position:${x0/(W-w)*100}% ${y0/(H-h)*100}%"></i></div>`}
 function slides(c,i){const[n,x,y,w]=CROP[c],w2=w*1.8;
- const ph=(PHOTOS[c+':'+i]||[]).map(u=>`<div><i style="background-image:url(${u});background-size:cover;background-position:center"></i></div>`).join('');
- return ph+crop(n,x,y,w)+crop(n,x+w/2-w2/2,y+w*.375-w2*.375,w2)}
+ 
+ return crop(n,x,y,w)+crop(n,x+w/2-w2/2,y+w*.375-w2*.375,w2)}
 
 /* Cart (saved in localStorage) */
 let cart={};try{cart=JSON.parse(localStorage.getItem('sp_cart'))||{}}catch(e){}
@@ -403,7 +415,12 @@ function renderP(){if(!P)return;const t=T[lang],[n,p]=M[P.c][P.i],k=ings(P.c,P.i
 function dot(){const n=Math.round(trk.scrollLeft/trk.clientWidth);$$('#dots span').forEach((s,j)=>s.classList.toggle('on',j===n))}
 function go(d){const len=trk.children.length,n=(Math.round(trk.scrollLeft/trk.clientWidth)+d+len)%len;trk.scrollTo({left:n*trk.clientWidth,behavior:SM})}
 function openP(c,i,el){P={c,i};q=1;opener=el;trk.innerHTML=slides(c,i);trk.scrollLeft=0;
- $('#dots').innerHTML=[...trk.children].map(()=>'<span></span>').join('');dot();renderP();pm.classList.add('on');lock(true);$('#pmX').focus({preventScroll:true})}
+ $('#dots').innerHTML=[...trk.children].map(()=>'<span></span>').join('');dot();renderP();pm.classList.add('on');lock(true);$('#pmX').focus({preventScroll:true});addPhotos(c,i)}
+/* Real photos are added only if the file exists, so a missing file never leaves a broken slide */
+function addPhotos(c,i){(PHOTOS[c+':'+i]||[]).slice().reverse().forEach(u=>{const im=new Image();
+ im.onload=()=>{if(!P||P.c!==c||P.i!==i)return;const keep=trk.scrollLeft>1?trk.clientWidth:0;
+  trk.insertAdjacentHTML('afterbegin',`<div><i style="background-image:url('${encodeURI(u)}');background-size:cover;background-position:center"></i></div>`);
+  trk.scrollLeft+=keep;$('#dots').innerHTML=[...trk.children].map(()=>'<span></span>').join('');dot()};im.src=encodeURI(u)})}
 function closeP(){pm.classList.remove('on');P=null;lock(false);if(opener&&opener.isConnected)opener.focus({preventScroll:true})}
 trk.addEventListener('scroll',dot,{passive:true});$('#sp').onclick=()=>go(-1);$('#sn').onclick=()=>go(1);
 $('#qm').onclick=()=>{q=Math.max(1,q-1);upd()};$('#qp').onclick=()=>{q=Math.min(20,q+1);upd()};
