@@ -30,8 +30,18 @@ h2{font:800 clamp(28px,7vw,44px)/1.15 var(--fd);color:var(--gold);margin-bottom:
 #splash{position:fixed;inset:0;z-index:100;background:var(--ink);display:grid;place-items:center;text-align:center;transition:opacity .6s,visibility .6s}
 #splash.off{opacity:0;visibility:hidden}
 #splash p{font:600 22px var(--fd);color:var(--gold);margin-top:14px}
-.logo{display:grid;place-items:center;width:112px;height:112px;margin:auto;border-radius:50%;background:radial-gradient(circle,#3b2a14,#1b130a);border:3px solid var(--gold);box-shadow:0 0 0 5px var(--green3),0 10px 30px #0008;font:800 26px var(--fd);color:var(--cream)}
-/* ===== Header ===== */
+/* .logo{display:grid;place-items:center;   width:112px;height:112px;margin:auto;border-radius:50%;background:radial-gradient(circle,#3b2a14,#1b130a);border:3px solid var(--gold);box-shadow:0 0 0 5px var(--green3),0 10px 30px #0008;font:800 26px var(--fd);color:var(--cream)} */
+
+.logo{
+  width:160px;
+  height:160px;
+  margin:auto;
+  background:url("img/Logopiknik.webp") center/contain no-repeat;
+  font-size:0; /* hides the "piknik" text */
+}
+
+
+
 header{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top);background:linear-gradient(var(--ink),#08170fcc);backdrop-filter:blur(8px)}
 .bar{display:flex;align-items:center;gap:8px;height:50px}
 .brand{font:800 16px var(--fd);color:var(--gold);margin-inline-end:auto;letter-spacing:.4px;white-space:nowrap}
@@ -174,6 +184,13 @@ h2::before,#catT::before{transform-origin:right}h2::after,#catT::after{transform
 .about .logo{margin:auto}.ing{justify-content:center}
 }
 .about .rvw{margin:24px 0 0}
+/* ===== Welcome title ===== */
+#hero h1#h1{font-size:clamp(32px,8.5vw,68px);line-height:1.35;margin:18px auto;text-wrap:balance}
+[dir=rtl] #hero h1#h1{letter-spacing:0}
+#h1 .w{padding:.08em .05em .14em;color:transparent;
+  background:linear-gradient(90deg,var(--gold),var(--gold2),var(--cream),var(--gold2),var(--gold)) 0 0/300% 100%;
+  -webkit-background-clip:text;background-clip:text;animation:shine 9s linear infinite}
+@keyframes shine{to{background-position:150% 0}}
 </style>
 </head>
 <body>
@@ -195,7 +212,7 @@ h2::before,#catT::before{transform-origin:right}h2::after,#catT::after{transform
 <section id="hero"><div id="rays"></div>
  <div class="wrap hero-in">
   <div class="logo" style="margin:auto">piknik</div>
-  <h1 id="h1" aria-label="SNACK PIKNIK">SNACK PIKNIK</h1>
+  <h1 id="h1"></h1>
   <p class="lead" data-t="intro"></p>
   <div class="cta">
    <span class="star"><a class="btn" href="tel:+212524441169" data-t="order"></a></span>
@@ -216,7 +233,7 @@ h2::before,#catT::before{transform-origin:right}h2::after,#catT::after{transform
 </div></section>
 
 <section id="about"><div class="wrap about rv">
- <div class="logo">piknik</div>
+ <div class="logo"></div>
  <div>
   <h2 data-t="n_about">
 
@@ -598,7 +615,20 @@ $$('a[href^="https:https:"]').forEach(a=>a.href=a.getAttribute('href').replace('
 setLang(lang);
 
 /* ---------- Blur Text (React Bits style, words) ---------- */
-const h1=$('#h1');h1.innerHTML=h1.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
+
+
+T.en.welcome='WELCOME TO PIKNIK WORLD';
+T.fr.welcome='BIENVENUE CHEZ PIKNIK\u00a0!';
+T.ar.welcome='بيكنيك... عالم من النكهات';
+const h1=$('#h1');
+function title(){
+  const s=T[lang].welcome;
+  h1.setAttribute('aria-label',s);
+  h1.innerHTML=s.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
+}
+const prevSetLang=setLang;
+setLang=l=>{prevSetLang(l);title()};
+title();
 
 /* ---------- Animations ---------- */
 function intro(){
